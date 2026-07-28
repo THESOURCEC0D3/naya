@@ -1,11 +1,11 @@
 import type { Product } from "@/types/product";
 
 /**
- * Placeholder business number — update this single constant when the real
- * NAYA WhatsApp number is known. International format, digits only
- * (country code + number, no "+", spaces, or dashes).
+ * NAYA business WhatsApp number, in international format — digits only
+ * (country code + number, no "+", spaces, or dashes). Local number
+ * 08065429005 → drop the leading 0 and prepend Nigeria's country code (234).
  */
-export const WHATSAPP_NUMBER = "2348000000000";
+export const WHATSAPP_NUMBER = "2348065429005";
 
 /** Format a Naira price for display, e.g. ₦15,500. */
 export function formatNaira(amount: number): string {
