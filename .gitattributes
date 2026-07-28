@@ -1,0 +1,12 @@
+# Normalize line endings to LF in the repo on all platforms.
+# Stops the "LF will be replaced by CRLF" warnings on Windows.
+* text=auto eol=lf
+
+# Treat these as binary so Git never touches their line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary

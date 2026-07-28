@@ -10,7 +10,17 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+// Absolute base for resolving Open Graph / Twitter image URLs. Uses the
+// Vercel-provided production domain in prod, falls back to localhost in dev.
+// Set NEXT_PUBLIC_SITE_URL to override (e.g. once a custom domain is added).
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "NAYA — Personal Care & Beauty",
     template: "%s — NAYA",
