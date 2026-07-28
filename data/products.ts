@@ -12,7 +12,7 @@ export const products: Product[] = [
     slug: "gentle-daily-cleanser",
     category: "Skincare",
     price: 8500,
-    image: "/images/Daily-cleanser.jfif",
+    image: "/images/Daily-cleanser.jpg",
     shortDescription:
       "A soft, low-foam cleanser that lifts away dirt and oil without stripping your skin.",
     description:
@@ -87,7 +87,7 @@ export const products: Product[] = [
     slug: "spf-50-daily-sunscreen",
     category: "Skincare",
     price: 13500,
-    image: "/images/spf-50-sunscreen.jfif",
+    image: "/images/spf-50-sunscreen.jpg",
     shortDescription:
       "Broad-spectrum SPF 50 protection with no heavy white cast, made for daily wear.",
     description:
@@ -164,7 +164,7 @@ export const products: Product[] = [
     slug: "deep-conditioning-hair-mask",
     category: "Hair Care",
     price: 11000,
-    image: "/images/hair-mask.jfif",
+    image: "/images/hair-mask.jpg",
     shortDescription:
       "A rich weekly treatment that deeply conditions dry, thirsty hair from root to tip.",
     description:
