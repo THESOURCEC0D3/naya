@@ -1,4 +1,5 @@
 import type { Product } from "@/types/product";
+import type { OrderItem } from "@/types/order";
 
 /**
  * NAYA business WhatsApp number, in international format — digits only
@@ -48,6 +49,41 @@ export function getAvailabilityWhatsAppUrl(product: Product): string {
     "Please let me know about availability and delivery.",
   ].join("\n");
   return buildWhatsAppUrl(message);
+}
+
+/**
+ * WhatsApp link for a complete multi-product order from the Order List.
+ * Built dynamically from the current items — nothing about products is
+ * hardcoded. "Price" is the per-unit price; the estimated total multiplies
+ * by quantity, matching the on-page subtotal.
+ */
+export function getOrderWhatsAppUrl(items: OrderItem[]): string {
+  const lines: string[] = [
+    "Hello NAYA,",
+    "",
+    "I would like to order the following products:",
+    "",
+  ];
+
+  items.forEach((item, index) => {
+    lines.push(`${index + 1}. ${item.name}`);
+    lines.push(`Quantity: ${item.quantity}`);
+    lines.push(`Price: ${formatNaira(item.price)}`);
+    lines.push("");
+  });
+
+  const total = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0
+  );
+
+  lines.push(`Estimated Total: ${formatNaira(total)}`);
+  lines.push("");
+  lines.push("Please confirm availability and delivery details.");
+  lines.push("");
+  lines.push("Thank you.");
+
+  return buildWhatsAppUrl(lines.join("\n"));
 }
 
 /** General enquiry link used on the contact page and footer. */

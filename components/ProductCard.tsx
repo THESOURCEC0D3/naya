@@ -7,18 +7,20 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, MessageCircle } from "lucide-react";
 import type { Product } from "@/types/product";
 import { formatNaira, getProductWhatsAppUrl } from "@/lib/whatsapp";
+import { useOrder } from "@/hooks/useOrder";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const { addItem } = useOrder();
   const [added, setAdded] = useState(false);
 
-  // Temporary local feedback. In the Order List phase this becomes
-  // `addItem(product)` from the shared order context — only this handler
-  // changes, the rest of the card stays as-is.
+  // Add to the shared Order List, and flash the local "Added" confirmation
+  // (the animation stays exactly as before).
   const handleAddToOrder = () => {
+    addItem(product);
     setAdded(true);
   };
 

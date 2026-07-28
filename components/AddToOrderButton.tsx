@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Check, Plus } from "lucide-react";
 import type { Product } from "@/types/product";
+import { useOrder } from "@/hooks/useOrder";
 
 interface AddToOrderButtonProps {
   product: Product;
@@ -18,11 +19,12 @@ interface AddToOrderButtonProps {
  * stay exactly as they are.
  */
 export default function AddToOrderButton({ product }: AddToOrderButtonProps) {
+  const { addItem } = useOrder();
   const [added, setAdded] = useState(false);
   const disabled = !product.inStock;
 
   const handleAdd = () => {
-    // Future: addItem(product) from the order context.
+    addItem(product);
     setAdded(true);
   };
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
+import { useOrder } from "@/hooks/useOrder";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { totalItems } = useOrder();
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -51,17 +53,26 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            {/* Order List placeholder — wired to the Order List context in a later phase */}
-            <button
-              type="button"
-              disabled
-              title="Order List — coming soon"
-              className="flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm text-muted"
+            {/* Order List — live badge reflects totalItems from the Order context */}
+            <Link
+              href="/order"
+              aria-current={isActive("/order") ? "page" : undefined}
+              aria-label={`Order List, ${totalItems} ${
+                totalItems === 1 ? "item" : "items"
+              }`}
+              className="relative flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm text-charcoal transition-colors duration-200 hover:border-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage focus-visible:ring-offset-2"
             >
               <ShoppingBag size={16} strokeWidth={1.75} aria-hidden />
               <span className="hidden sm:inline">Order List</span>
-              <span className="sr-only">(coming soon)</span>
-            </button>
+              {totalItems > 0 && (
+                <span
+                  aria-hidden
+                  className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-charcoal px-1.5 text-xs font-semibold text-cream"
+                >
+                  {totalItems}
+                </span>
+              )}
+            </Link>
 
             {/* Mobile menu toggle */}
             <button

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { OrderProvider } from "@/context/OrderContext";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -37,9 +38,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        {/* OrderProvider is the app-wide client boundary for Order state.
+            Header/main/Footer are passed as children, so Server Components
+            below still render on the server. */}
+        <OrderProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </OrderProvider>
       </body>
     </html>
   );
