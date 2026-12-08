@@ -6,6 +6,7 @@ import type { Product } from "@/types/product";
 import Breadcrumb from "@/components/Breadcrumb";
 import ProductMainSection from "@/components/ProductMainSection";
 import ProductAssistantEntry from "@/components/ProductAssistantEntry";
+import { FEATURES } from "@/lib/features";
 import ProductGrid from "@/components/ProductGrid";
 import Reveal from "@/components/Reveal";
 
@@ -222,10 +223,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </Reveal>
       )}
 
-      {/* AI Product Assistant entry point */}
-      <Reveal className="mt-16 sm:mt-24">
-        <ProductAssistantEntry />
-      </Reveal>
+      {/* AI Product Assistant entry point — behind a feature flag (off by default) */}
+      {FEATURES.productAssistant && (
+        <Reveal className="mt-16 sm:mt-24">
+          <ProductAssistantEntry />
+        </Reveal>
+      )}
     </div>
   );
 }

@@ -54,8 +54,8 @@ export function getAvailabilityWhatsAppUrl(product: Product): string {
 /**
  * WhatsApp link for a complete multi-product order from the Order List.
  * Built dynamically from the current items — nothing about products is
- * hardcoded. "Price" is the per-unit price; the estimated total multiplies
- * by quantity, matching the on-page subtotal.
+ * hardcoded. Each line shows unit price and line total (price × quantity);
+ * the subtotal is the sum of line totals, matching the on-page subtotal.
  */
 export function getOrderWhatsAppUrl(items: OrderItem[]): string {
   const lines: string[] = [
@@ -68,16 +68,17 @@ export function getOrderWhatsAppUrl(items: OrderItem[]): string {
   items.forEach((item, index) => {
     lines.push(`${index + 1}. ${item.name}`);
     lines.push(`Quantity: ${item.quantity}`);
-    lines.push(`Price: ${formatNaira(item.price)}`);
+    lines.push(`Unit price: ${formatNaira(item.price)}`);
+    lines.push(`Line total: ${formatNaira(item.price * item.quantity)}`);
     lines.push("");
   });
 
-  const total = items.reduce(
+  const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
-  lines.push(`Estimated Total: ${formatNaira(total)}`);
+  lines.push(`Subtotal: ${formatNaira(subtotal)}`);
   lines.push("");
   lines.push("Please confirm availability and delivery details.");
   lines.push("");

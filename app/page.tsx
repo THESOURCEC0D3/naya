@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { featuredProducts } from "@/data/products";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { FEATURES } from "@/lib/features";
 import CategoryCarousel from "@/components/CategoryCarousel";
 import ProductAssistantEntry from "@/components/ProductAssistantEntry";
 import ProductGrid from "@/components/ProductGrid";
@@ -177,12 +178,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Product Assistant CTA */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <Reveal>
-          <ProductAssistantEntry />
-        </Reveal>
-      </section>
+      {/* Product Assistant CTA — behind a feature flag (off by default) */}
+      {FEATURES.productAssistant && (
+        <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <Reveal>
+            <ProductAssistantEntry />
+          </Reveal>
+        </section>
+      )}
 
       {/* How ordering works — three steps */}
       <section className="border-t border-line bg-sage-soft">

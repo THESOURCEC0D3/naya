@@ -11,14 +11,12 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-// Absolute base for resolving Open Graph / Twitter image URLs. Uses the
-// Vercel-provided production domain in prod, falls back to localhost in dev.
-// Set NEXT_PUBLIC_SITE_URL to override (e.g. once a custom domain is added).
+// Absolute base for resolving Open Graph / Twitter image URLs. Set
+// NEXT_PUBLIC_SITE_URL to override (e.g. once a custom domain is added);
+// otherwise falls back to the live deployment — never localhost, so shared
+// link previews always point at a real, reachable URL.
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+  process.env.NEXT_PUBLIC_SITE_URL || "https://naya-care.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
